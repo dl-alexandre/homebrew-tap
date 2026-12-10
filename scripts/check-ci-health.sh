@@ -52,7 +52,17 @@ for repo in "${REPOS[@]}"; do
   # Get recent runs and inspect only the latest run for each workflow. Historical
   # failures are useful for debugging, but they should not keep fleet health red
   # after a newer run has passed.
-  if ! runs_json="$(gh run list --repo "$OWNER/$repo" --limit 100 --created ">$(date -u -v-${DAYS}d +%Y-%m-%d 2>/dev/null || date -u -d "${DAYS} days ago" +%Y-%m-%d)" --json workflowName,status,conclusion,event,createdAt,headBranch,url)"; then
+  since="$(date -u -v-${DAYS}d +%Y-%m-%d 2>/dev/null || date -u -d "${DAYS} days ago" +%Y-%m-%d)"
+  if ! runs_json="$(gh api --method GET "repos/$OWNER/$repo/actions/runs" -f created=">$since" -F per_page=100 --jq '
+    [.workflow_runs[]
+      # The event policy deliberately blocks non-Dependabot actors from this workflow.
+      | select(
+          (.path == ".github/workflows/dependabot-auto-merge.yml"
+           and .event == "pull_request_target"
+           and .actor.login != "dependabot[bot]"
+           and .conclusion == "startup_failure") | not)
+      | {workflowName: .name, conclusion, event, createdAt: .created_at, url: .html_url}]
+  ')"; then
     echo "❌ $repo — unable to fetch workflow runs" >&2
     FAILURES=$((FAILURES + 1))
     continue
@@ -61,6 +71,12 @@ for repo in "${REPOS[@]}"; do
   if [[ -z "$runs_json" || "$runs_json" == "[]" ]]; then
     [[ "${FAILED_ONLY:-}" == "1" ]] || echo "    $repo  — no recent runs"
     continue
+  fi
+
+  if [[ "$repo" == "$parent_repo" ]]; then
+    # Fleet Health reports this script's failures. Counting it would carry old
+    # fleet failures forward even after the workflows it monitors recover.
+    runs_json="$(echo "$runs_json" | jq '[.[] | select(.workflowName != "Fleet Health")]')"
   fi
 
   latest_runs="$(echo "$runs_json" | jq '[group_by(.workflowName)[] | max_by(.createdAt)]')"
