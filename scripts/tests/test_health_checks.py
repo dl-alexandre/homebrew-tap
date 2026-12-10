@@ -32,12 +32,13 @@ class HealthChecksTest(unittest.TestCase):
         gh = self.bin / "gh"
         gh.write_text('''#!/usr/bin/env python3
 import json, os, sys
-repo = sys.argv[sys.argv.index("--repo") + 1]
+is_runs_api = sys.argv[1:3] == ["api", "--method"]
+repo = sys.argv[4][len("repos/"):-len("/actions/runs")] if is_runs_api else sys.argv[sys.argv.index("--repo") + 1]
 data = json.loads(os.environ["GH_RESPONSES"]).get(repo, [])
 if data == "error":
     print("HTTP 401: Bad credentials", file=sys.stderr)
     sys.exit(1)
-print(json.dumps(data))
+print(json.dumps({"workflow_runs": data} if is_runs_api else data))
 ''')
         gh.chmod(0o755)
 
@@ -68,9 +69,24 @@ print(json.dumps(data))
 
     def test_new_success_supersedes_historical_failure(self):
         old = self.workflow_run("failure")
-        old["createdAt"] = "2026-11-08T00:00:00Z"
+        old["created_at"] = "2026-11-08T00:00:00Z"
         result = self.run_check("check-ci-health.sh", {
             "dl-alexandre/tool": [old, self.workflow_run("success")]})
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_only_dependabot_startup_failures_count_for_auto_merge(self):
+        run = self.workflow_run("startup_failure")
+        run.update(path=".github/workflows/dependabot-auto-merge.yml", event="pull_request_target")
+        for actor, expected in (("maintainer", 0), ("dependabot[bot]", 1)):
+            with self.subTest(actor=actor):
+                run["actor"] = {"login": actor}
+                result = self.run_check("check-ci-health.sh", {"dl-alexandre/tool": [run]})
+                self.assertEqual(result.returncode, expected, result.stdout + result.stderr)
+
+    def test_fleet_health_does_not_report_its_own_failure(self):
+        run = self.workflow_run("failure")
+        run["path"] = ".github/workflows/fleet-health.yml"
+        result = self.run_check("check-ci-health.sh", {"dl-alexandre/homebrew-tap": [run]})
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
     def test_release_lookup_failure_is_not_no_releases(self):
@@ -179,9 +195,9 @@ if [[ "$PWD" == */bad && "$1" == "get" ]]; then exit 42; fi
 
     @staticmethod
     def workflow_run(conclusion):
-        return dict(workflowName="CI", status="completed", conclusion=conclusion,
-                    event="push", createdAt="2026-11-09T00:00:00Z", headBranch="master",
-                    url="https://github.com/example/run/1")
+        return dict(name="CI", path=".github/workflows/ci.yml", conclusion=conclusion,
+                    event="push", created_at="2026-11-09T00:00:00Z",
+                    html_url="https://github.com/example/run/1")
 
 
 if __name__ == "__main__":

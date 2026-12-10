@@ -53,38 +53,34 @@ for repo in "${REPOS[@]}"; do
   # failures are useful for debugging, but they should not keep fleet health red
   # after a newer run has passed.
   since="$(date -u -v-${DAYS}d +%Y-%m-%d 2>/dev/null || date -u -d "${DAYS} days ago" +%Y-%m-%d)"
-  if ! runs_json="$(gh api --method GET "repos/$OWNER/$repo/actions/runs" -f created=">$since" -F per_page=100 --jq '
-    [.workflow_runs[]
-      # The event policy deliberately blocks non-Dependabot actors from this workflow.
-      | select(
-          (.path == ".github/workflows/dependabot-auto-merge.yml"
-           and .event == "pull_request_target"
-           and .actor.login != "dependabot[bot]"
-           and .conclusion == "startup_failure") | not)
-      | {workflowName: .name, conclusion, event, createdAt: .created_at, url: .html_url}]
-  ')"; then
+  if ! runs_json="$(gh api --method GET "repos/$OWNER/$repo/actions/runs" -f created=">$since" -F per_page=100)"; then
     echo "❌ $repo — unable to fetch workflow runs" >&2
     FAILURES=$((FAILURES + 1))
     continue
   fi
 
-  if [[ -z "$runs_json" || "$runs_json" == "[]" ]]; then
+  latest_runs="$(jq --arg repo "$repo" --arg parent_repo "$parent_repo" '
+    [.workflow_runs[]
+      # The event policy deliberately blocks other actors from this workflow.
+      | select(
+          (.path == ".github/workflows/dependabot-auto-merge.yml"
+           and .event == "pull_request_target"
+           and .actor.login != "dependabot[bot]"
+           and .conclusion == "startup_failure") | not)
+      # Fleet Health reports our failures and would carry its old status forward.
+      | select(($repo == $parent_repo and .path == ".github/workflows/fleet-health.yml") | not)]
+    | [group_by(.name)[] | max_by(.created_at)]
+  ' <<< "$runs_json")"
+  if [[ "$latest_runs" == "[]" ]]; then
     [[ "${FAILED_ONLY:-}" == "1" ]] || echo "    $repo  — no recent runs"
     continue
   fi
 
-  if [[ "$repo" == "$parent_repo" ]]; then
-    # Fleet Health reports this script's failures. Counting it would carry old
-    # fleet failures forward even after the workflows it monitors recover.
-    runs_json="$(echo "$runs_json" | jq '[.[] | select(.workflowName != "Fleet Health")]')"
-  fi
-
-  latest_runs="$(echo "$runs_json" | jq '[group_by(.workflowName)[] | max_by(.createdAt)]')"
   failed_count="$(echo "$latest_runs" | jq '[.[] | select(.conclusion == "failure" or .conclusion == "timed_out" or .conclusion == "action_required" or .conclusion == "startup_failure")] | length')"
 
   if [[ "$failed_count" -gt 0 ]]; then
     echo "❌ $repo  ($failed_count workflow(s) currently failing)"
-    echo "$latest_runs" | jq -r '.[] | select(.conclusion == "failure" or .conclusion == "timed_out" or .conclusion == "action_required" or .conclusion == "startup_failure") | "   \(.createdAt) \(.event) \(.workflowName) [\(.conclusion)]\n   \(.url)"'
+    echo "$latest_runs" | jq -r '.[] | select(.conclusion == "failure" or .conclusion == "timed_out" or .conclusion == "action_required" or .conclusion == "startup_failure") | "   \(.created_at) \(.event) \(.name) [\(.conclusion)]\n   \(.html_url)"'
     FAILURES=$((FAILURES + 1))
   else
     [[ "${FAILED_ONLY:-}" == "1" ]] || echo "✅ $repo  — no failures in latest runs"
