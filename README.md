@@ -1,6 +1,6 @@
 # CLI Tools Fleet
 
-Meta-repository for the dl-alexandre CLI tool fleet: Homebrew tap, Scoop bucket, shared library, skills, and 14 Go CLI tools as git submodules.
+Meta-repository for the dl-alexandre CLI tool fleet: Homebrew tap, Scoop bucket, shared library, skills, and 13 Go CLI tools plus the Go template as git submodules.
 
 ## Structure
 
@@ -10,7 +10,7 @@ Meta-repository for the dl-alexandre CLI tool fleet: Homebrew tap, Scoop bucket,
 | `scoop-bucket/` | Scoop bucket submodule |
 | `cli-tools/` | Shared Go library submodule |
 | `Skills/` | Agent skills submodule |
-| `Tools/*` | Individual CLI tool repositories (14 tools + `cli-template`) |
+| `Tools/*` | Individual CLI tool repositories (13 tools + `cli-template`) |
 | `scripts/` | Fleet maintenance, health checks, and formula automation |
 
 ## CLI Tools
@@ -43,6 +43,31 @@ See each tool's repository for usage documentation.
 
 ## Automation
 
+See the [automation guide](docs/AUTOMATION.md) for machine-readable command discovery,
+offline diagnostics, dry runs, profiles, shell completion and test instructions.
+
+```sh
+ups schema
+ups --output json version
+ups doctor --offline
+ups --dry-run ship --from 90210 --to 10001 --weight 5 --create
+```
+
+### Service workflows
+
+| Tool | Workflow |
+|---|---|
+| [ABC](Tools/Apple-Business-Connect-CLI/README.md) | Reconcile locations, review changes, and opt in to pruning |
+| [ACA](Tools/Advance-Commerce-CLI/README.md) and [StoreKit](Tools/App-StoreKit-CLI/README.md) | Investigate transactions and report subscription history |
+| [Maps](Tools/Apple-Map-Server-CLI/README.md) | Geocode CSV batches with ordered results and per-query errors |
+| [Drive](Tools/Google-Drive-CLI/docs/API-GUIDE.md) | Resume transfers, sync incrementally, and report duplicate files |
+| [Play](Tools/Google-Play-Developer-CLI/README.md) | Compare releases, check readiness and monitor rollouts |
+| [CIMIS](Tools/cimis-cli/README.md) and [MPR](Tools/MyMarketNews-CLI/README.md) | Export weather data, summarize irrigation, check prices and compare periods |
+| [Local UniFi](Tools/Local-UniFi-CLI/README.md) and [Site Manager](Tools/UniFi-Site-Manager-CLI/README.md) | Capture and compare configuration snapshots and report site health |
+| [UPS](Tools/UPS-CLI/README.md) | Track batches, find exceptions and compare rates |
+| [X](Tools/X-CLI/README.md) | Queue posts locally, preview due posts and analyze account data |
+| [Grokipedia](Tools/Grokipedia-CLI/README.md) | Track article revisions and export local snapshots |
+
 ### Formula updates
 
 The `update-formulas` workflow auto-discovers every `Formula/*.rb` file, reads the GitHub repo from each formula's `homepage`, and opens a PR when a new release is published. No hardcoded tool list — add a formula file and it is included automatically.
@@ -60,7 +85,7 @@ The `update-formulas` workflow auto-discovers every `Formula/*.rb` file, reads t
 
 ### Fleet health CI
 
-The weekly `fleet-health` workflow runs CI health checks, release audits, formula coverage and Scoop parity validation, and template drift detection.
+The weekly `fleet-health` workflow runs CI health checks, release audits, formula coverage and Scoop parity validation, template drift detection, compiled CLI behavior tests, and checks for stale examples and generated skills.
 
 ### Fleet baseline policy
 
