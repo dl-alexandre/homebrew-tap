@@ -5,21 +5,21 @@
 class Unifi < Formula
   desc "CLI for local UniFi controller management"
   homepage "https://github.com/dl-alexandre/Local-UniFi-CLI"
-  version "0.1.7"
+  version "0.1.8"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/dl-alexandre/Local-UniFi-CLI/releases/download/v0.1.7/unifi-darwin-amd64.tar.gz"
-      sha256 "cfda096935a8dfb9eea53532fb7a86198fe36ea3c9f0375b541753d94bd0662c"
+      url "https://github.com/dl-alexandre/Local-UniFi-CLI/releases/download/v0.1.8/unifi-darwin-amd64.tar.gz"
+      sha256 "d2611fa7341a0a69606e425caadc4861c1098d35be65a479f646f17feee1b34e"
 
       define_method(:install) do
         bin.install "unifi"
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/dl-alexandre/Local-UniFi-CLI/releases/download/v0.1.7/unifi-darwin-arm64.tar.gz"
-      sha256 "60d460812b14c8b2f9607350c009124c7ec15c901f2e5d47a1c79bcdffd3533d"
+      url "https://github.com/dl-alexandre/Local-UniFi-CLI/releases/download/v0.1.8/unifi-darwin-arm64.tar.gz"
+      sha256 "8422777dd8ece29bdd2393c210a76b601a3d708f62df010cf0f7d71abc267930"
 
       define_method(:install) do
         bin.install "unifi"
@@ -29,15 +29,15 @@ class Unifi < Formula
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/dl-alexandre/Local-UniFi-CLI/releases/download/v0.1.7/unifi-linux-amd64.tar.gz"
-      sha256 "98a18ab8be0f5c383eea00802e187c312845aa05b7b45c3c4504861d8fbf53d7"
+      url "https://github.com/dl-alexandre/Local-UniFi-CLI/releases/download/v0.1.8/unifi-linux-amd64.tar.gz"
+      sha256 "ff52a8eb0418415c2bdf21746aea3a7cc70bf13ced5bb6b903c58f20e1433c35"
       define_method(:install) do
         bin.install "unifi"
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/dl-alexandre/Local-UniFi-CLI/releases/download/v0.1.7/unifi-linux-arm64.tar.gz"
-      sha256 "59e48646aac0fdb3a222a914d7aaf2eb74b610d8815714d48bca4debcedfe75a"
+      url "https://github.com/dl-alexandre/Local-UniFi-CLI/releases/download/v0.1.8/unifi-linux-arm64.tar.gz"
+      sha256 "bb0f38815580c033d2ce38b0dd7145143bbeb13f5713cfb7e6cd5be800e4bb18"
       define_method(:install) do
         bin.install "unifi"
       end
@@ -45,6 +45,6 @@ class Unifi < Formula
   end
 
   test do
-    system "#{bin}/unifi", "--help"
+    system "#{bin}/unifi", "version"
   end
 end
