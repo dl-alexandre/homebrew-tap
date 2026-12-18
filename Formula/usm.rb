@@ -5,21 +5,21 @@
 class Usm < Formula
   desc "Full-featured CLI for managing UniFi networks via Site Manager API"
   homepage "https://github.com/dl-alexandre/UniFi-Site-Manager-CLI"
-  version "1.1.8"
+  version "1.1.9"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/dl-alexandre/UniFi-Site-Manager-CLI/releases/download/v1.1.8/usm-darwin-amd64.tar.gz"
-      sha256 "bed94dc1b0bab9ee2c0416d78acd890d2db5100a7920a1628bec0dfe4b873835"
+      url "https://github.com/dl-alexandre/UniFi-Site-Manager-CLI/releases/download/v1.1.9/usm-darwin-amd64.tar.gz"
+      sha256 "4a5d748c7249234d6e128d50adf7a5ac6df50fb9bc4bce4e373286ccb5eaf2c5"
 
       define_method(:install) do
         bin.install "usm"
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/dl-alexandre/UniFi-Site-Manager-CLI/releases/download/v1.1.8/usm-darwin-arm64.tar.gz"
-      sha256 "11eb6d3a984151986cb5c87fd46dbb40f00502a4d1c86429e1b5a6bd007653ce"
+      url "https://github.com/dl-alexandre/UniFi-Site-Manager-CLI/releases/download/v1.1.9/usm-darwin-arm64.tar.gz"
+      sha256 "6859b35487c4cbdb62fca788ae458bebf066c73c5679e3b77510a29d2d179604"
 
       define_method(:install) do
         bin.install "usm"
@@ -29,15 +29,15 @@ class Usm < Formula
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/dl-alexandre/UniFi-Site-Manager-CLI/releases/download/v1.1.8/usm-linux-amd64.tar.gz"
-      sha256 "dbaf76daa43c6a5c364cf2da61240baab9272209fbebe59b23f65f46d65b7dea"
+      url "https://github.com/dl-alexandre/UniFi-Site-Manager-CLI/releases/download/v1.1.9/usm-linux-amd64.tar.gz"
+      sha256 "0d07edb8ee2ace1f1b32657209ac231e0cc1530b9f3e6b4d795b5c179ab3f307"
       define_method(:install) do
         bin.install "usm"
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/dl-alexandre/UniFi-Site-Manager-CLI/releases/download/v1.1.8/usm-linux-arm64.tar.gz"
-      sha256 "82476497a2af325533ce5e86463ea79a836cdd9cb95bed1187a02a83cecc5968"
+      url "https://github.com/dl-alexandre/UniFi-Site-Manager-CLI/releases/download/v1.1.9/usm-linux-arm64.tar.gz"
+      sha256 "ece022f8559cb3d2fa54c921a0a5a1612b5933e5783ee3d4262ce0b31f5d972d"
       define_method(:install) do
         bin.install "usm"
       end
