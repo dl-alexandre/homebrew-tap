@@ -5,21 +5,21 @@
 class Gpd < Formula
   desc "Fast, lightweight CLI for Google Play Console"
   homepage "https://github.com/dl-alexandre/Google-Play-Developer-CLI"
-  version "0.6.5"
+  version "0.6.6"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/dl-alexandre/Google-Play-Developer-CLI/releases/download/v0.6.5/gpd_0.6.5_darwin_x86_64.tar.gz"
-      sha256 "d9b29b7071134d55b28c7704c307c25e5c344679bff919a07bab5c979b533b02"
+      url "https://github.com/dl-alexandre/Google-Play-Developer-CLI/releases/download/v0.6.6/gpd_0.6.6_darwin_x86_64.tar.gz"
+      sha256 "e6436a42cd5008e6d1e0c44988b5beb84b390774aad819fd12a2feb30e32a553"
 
       define_method(:install) do
         bin.install "gpd"
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/dl-alexandre/Google-Play-Developer-CLI/releases/download/v0.6.5/gpd_0.6.5_darwin_arm64.tar.gz"
-      sha256 "697bb0ca064cd8d2f09d739b94a16e70bffa29767b75ecf622ea44018f468a78"
+      url "https://github.com/dl-alexandre/Google-Play-Developer-CLI/releases/download/v0.6.6/gpd_0.6.6_darwin_arm64.tar.gz"
+      sha256 "25d8f94889e0d2a2482221638b8900cd115c1fdc05a7d7779c30d90d52535fca"
 
       define_method(:install) do
         bin.install "gpd"
@@ -29,15 +29,15 @@ class Gpd < Formula
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/dl-alexandre/Google-Play-Developer-CLI/releases/download/v0.6.5/gpd_0.6.5_linux_x86_64.tar.gz"
-      sha256 "dfadd3c5ef05b8d99c2b9cb5a1f3380c79b292a9a4a7c16a38831a6e431da169"
+      url "https://github.com/dl-alexandre/Google-Play-Developer-CLI/releases/download/v0.6.6/gpd_0.6.6_linux_x86_64.tar.gz"
+      sha256 "467869f734584b2eaf8372b4896be8062c4a480bb1eb297781109448a9c92422"
       define_method(:install) do
         bin.install "gpd"
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/dl-alexandre/Google-Play-Developer-CLI/releases/download/v0.6.5/gpd_0.6.5_linux_arm64.tar.gz"
-      sha256 "7ab2347cecd7651a5eec468b3af7e4260e985b16a9ed11df99019da4ccf5f5ab"
+      url "https://github.com/dl-alexandre/Google-Play-Developer-CLI/releases/download/v0.6.6/gpd_0.6.6_linux_arm64.tar.gz"
+      sha256 "cc0c9c8d6f0d447a391e62b0a7f194c4943926ef27832e9e1891cc3aab471ced"
       define_method(:install) do
         bin.install "gpd"
       end
@@ -45,6 +45,6 @@ class Gpd < Formula
   end
 
   test do
-    system "#{bin}/gpd", "--help"
+    system "#{bin}/gpd", "version"
   end
 end
