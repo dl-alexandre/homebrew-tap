@@ -5,58 +5,46 @@
 class XCli < Formula
   desc "Terminal-first CLI for X with AI-friendly outputs"
   homepage "https://github.com/dl-alexandre/X-CLI"
-  version "0.0.4"
+  version "0.0.5"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/dl-alexandre/X-CLI/releases/download/v0.0.4/x_Darwin_x86_64.tar.gz"
-      sha256 "bb6e31c33adfa1217bbd57d411c48ae7d0827ab49c7ceae5d4542e3fc71cc2aa"
+      url "https://github.com/dl-alexandre/X-CLI/releases/download/v0.0.5/x_Darwin_x86_64.tar.gz"
+      sha256 "e09ae69f29466678285719ff7954a63a966f81fc5999b97869f731cdfc35f947"
 
       define_method(:install) do
         bin.install "x"
-        bash_completion.install "completions/x.bash" => "x"
-        zsh_completion.install "completions/_x" => "_x"
-        fish_completion.install "completions/x.fish"
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/dl-alexandre/X-CLI/releases/download/v0.0.4/x_Darwin_arm64.tar.gz"
-      sha256 "9575aefea3c065710aa72ae4190f874c8e377e37f5d2b99ce9da9de9ac45542b"
+      url "https://github.com/dl-alexandre/X-CLI/releases/download/v0.0.5/x_Darwin_arm64.tar.gz"
+      sha256 "776fac7ce925943de029cea0e7422057b97c7a92f0a802f75ea672304bcb748f"
 
       define_method(:install) do
         bin.install "x"
-        bash_completion.install "completions/x.bash" => "x"
-        zsh_completion.install "completions/_x" => "_x"
-        fish_completion.install "completions/x.fish"
       end
     end
   end
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/dl-alexandre/X-CLI/releases/download/v0.0.4/x_Linux_x86_64.tar.gz"
-      sha256 "97073aa5c31f319626d8386f0397e842ef8efbe2ba6d1c13ec56a4b6c2eccc6d"
+      url "https://github.com/dl-alexandre/X-CLI/releases/download/v0.0.5/x_Linux_x86_64.tar.gz"
+      sha256 "62db2e9ed7180c69162f9300ec04a5ff9a1338911e1a961b5fd5099b0dd966aa"
       define_method(:install) do
         bin.install "x"
-        bash_completion.install "completions/x.bash" => "x"
-        zsh_completion.install "completions/_x" => "_x"
-        fish_completion.install "completions/x.fish"
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/dl-alexandre/X-CLI/releases/download/v0.0.4/x_Linux_arm64.tar.gz"
-      sha256 "b765782e66709b582b054cdea100bcd1f72b53a0acbc65fe7d0f8d42064bea98"
+      url "https://github.com/dl-alexandre/X-CLI/releases/download/v0.0.5/x_Linux_arm64.tar.gz"
+      sha256 "0e990d06a4eadd5994a09729468d2ff3c296120a15d75e83272863e17c5cee21"
       define_method(:install) do
         bin.install "x"
-        bash_completion.install "completions/x.bash" => "x"
-        zsh_completion.install "completions/_x" => "_x"
-        fish_completion.install "completions/x.fish"
       end
     end
   end
 
   test do
-    system "#{bin}/x", "--help"
+    system "#{bin}/x", "version"
   end
 end
