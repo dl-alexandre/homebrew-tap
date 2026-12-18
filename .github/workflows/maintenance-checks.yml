@@ -16,7 +16,10 @@ jobs:
       - name: Test maintenance scripts
         run: python3 -m unittest discover -s scripts/tests -p 'test_*.py' -v
       - name: Check shell syntax
-        run: bash -n scripts/*.sh
+        run: |
+          for file in scripts/*.sh; do
+            bash -n "$file"
+          done
       - name: Check Ruby syntax
         run: |
           for file in Formula/*.rb scripts/*.rb; do
