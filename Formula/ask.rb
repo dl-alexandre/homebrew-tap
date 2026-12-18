@@ -5,21 +5,21 @@
 class Ask < Formula
   desc "CLI for the App Store Server API"
   homepage "https://github.com/dl-alexandre/App-StoreKit-CLI"
-  version "0.0.9"
+  version "0.0.10"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/dl-alexandre/App-StoreKit-CLI/releases/download/v0.0.9/ask-darwin-amd64.tar.gz"
-      sha256 "165021f8bd89526a99aeecc2ad9b817d67c17ed1cca523fee0bf23dee7878b27"
+      url "https://github.com/dl-alexandre/App-StoreKit-CLI/releases/download/v0.0.10/ask-darwin-amd64.tar.gz"
+      sha256 "d1c6562ee20b8bd802be1ead40bfcddf5767e4ebcb05e11a45a6126163d93333"
 
       define_method(:install) do
         bin.install "ask"
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/dl-alexandre/App-StoreKit-CLI/releases/download/v0.0.9/ask-darwin-arm64.tar.gz"
-      sha256 "c60e4d3e07ed1f4bae08a22b295108107ed7ef850cabe59961c2b2921d8fd8db"
+      url "https://github.com/dl-alexandre/App-StoreKit-CLI/releases/download/v0.0.10/ask-darwin-arm64.tar.gz"
+      sha256 "6fe6541fec9920c8a41c0131c67e643823388f48495c5c55dcebd00d9dc04c11"
 
       define_method(:install) do
         bin.install "ask"
@@ -29,15 +29,15 @@ class Ask < Formula
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/dl-alexandre/App-StoreKit-CLI/releases/download/v0.0.9/ask-linux-amd64.tar.gz"
-      sha256 "463e588f26df4e3ebe73a20f067f971c9434519d98f8eaf3a9d6bb0ca73234b2"
+      url "https://github.com/dl-alexandre/App-StoreKit-CLI/releases/download/v0.0.10/ask-linux-amd64.tar.gz"
+      sha256 "1eff73c35efc7713c09ebe1917f8eeb9eafdbd73825274c8ef7003d964c35747"
       define_method(:install) do
         bin.install "ask"
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/dl-alexandre/App-StoreKit-CLI/releases/download/v0.0.9/ask-linux-arm64.tar.gz"
-      sha256 "6b91055c0617797d9b62a1be00e094300edffe717bd7cdd351b6ede1eaa96793"
+      url "https://github.com/dl-alexandre/App-StoreKit-CLI/releases/download/v0.0.10/ask-linux-arm64.tar.gz"
+      sha256 "e1b08d4fc193fb33cce82f8dbbfafe99342af318bfc59a2c34186075c478acd2"
       define_method(:install) do
         bin.install "ask"
       end
@@ -45,8 +45,6 @@ class Ask < Formula
   end
 
   test do
-    # v0.0.9 has no `version` subcommand; --help works without App Store creds.
-    # GoReleaser will restore `ask version` on the next release after that command ships.
-    system "#{bin}/ask", "--help"
+    system "#{bin}/ask", "version"
   end
 end
