@@ -80,11 +80,12 @@ separately. ACA uses `--config` to select its JSON configuration.
 
 ## Maintain the fleet
 
-Each tool is a standalone Go module. It can build without a local workspace
-file. The shared helpers in `cli-tools/command` have not been published in
-v0.1.0. Until a release contains them, each tool carries a generated copy in
-`internal/fleetcmd`. Edit the shared package, then sync it once. Replace the
-generated imports with the published package when available.
+Each tool is a standalone Go module and builds without a local workspace file.
+The [cli-tools v0.1.1 release](https://github.com/dl-alexandre/cli-tools/releases/tag/v0.1.1)
+includes the `command` package. The tools in this snapshot still depend on
+v0.1.0 and carry generated copies in `internal/fleetcmd`. The tap pins the
+shared library revision used to generate those copies. Update that pin and
+regenerate the copies together when changing the shared command code.
 
 ```sh
 python3 scripts/sync-command.py

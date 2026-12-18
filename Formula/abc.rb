@@ -5,21 +5,21 @@
 class Abc < Formula
   desc "CLI for Apple Business Connect API"
   homepage "https://github.com/dl-alexandre/Apple-Business-Connect-CLI"
-  version "0.0.15"
+  version "0.0.16"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/dl-alexandre/Apple-Business-Connect-CLI/releases/download/v0.0.15/abc-darwin-amd64.tar.gz"
-      sha256 "52aed2205cb2d80760fb44d756dc65d22a28878d6da512d30b597ac93d601ede"
+      url "https://github.com/dl-alexandre/Apple-Business-Connect-CLI/releases/download/v0.0.16/abc-darwin-amd64.tar.gz"
+      sha256 "3e0bad61eb3c0ee8d2d48916b0317afdc00f069606d2aff52c61ea14170debe7"
 
       define_method(:install) do
         bin.install "abc"
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/dl-alexandre/Apple-Business-Connect-CLI/releases/download/v0.0.15/abc-darwin-arm64.tar.gz"
-      sha256 "b28d8d31fdbf6e50c5a8d5e6a958a9074ccebaf09efb651b36620a9519ddf7a1"
+      url "https://github.com/dl-alexandre/Apple-Business-Connect-CLI/releases/download/v0.0.16/abc-darwin-arm64.tar.gz"
+      sha256 "78b93261ddae94b38e072d5a25e027cc8e11c9f594f488ffa079883502bab594"
 
       define_method(:install) do
         bin.install "abc"
@@ -29,15 +29,15 @@ class Abc < Formula
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/dl-alexandre/Apple-Business-Connect-CLI/releases/download/v0.0.15/abc-linux-amd64.tar.gz"
-      sha256 "e2fa2a4bcaa340833e28dc5db56ccf6065399c1a15bdb1fa7359b45ff1c7caee"
+      url "https://github.com/dl-alexandre/Apple-Business-Connect-CLI/releases/download/v0.0.16/abc-linux-amd64.tar.gz"
+      sha256 "044a779d1ceb56a2273af20a037e6833907577a0255abf8484d37107bea7812d"
       define_method(:install) do
         bin.install "abc"
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/dl-alexandre/Apple-Business-Connect-CLI/releases/download/v0.0.15/abc-linux-arm64.tar.gz"
-      sha256 "15472d1fb28bc1e4be3c4bfee1381a18db66f29059e148240ce355f24b0a43dd"
+      url "https://github.com/dl-alexandre/Apple-Business-Connect-CLI/releases/download/v0.0.16/abc-linux-arm64.tar.gz"
+      sha256 "1d68e051055450a7e1318d45d034ad61fea76b25c023428b8f49bf33c261d688"
       define_method(:install) do
         bin.install "abc"
       end

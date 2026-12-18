@@ -5,21 +5,21 @@
 class CliTemplate < Formula
   desc "Production-ready Go CLI template with Kong, Viper, caching, and GoReleaser"
   homepage "https://github.com/dl-alexandre/cli-template"
-  version "1.1.4"
+  version "1.1.6"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/dl-alexandre/cli-template/releases/download/v1.1.4/cli-template_Darwin_x86_64.tar.gz"
-      sha256 "0fab45921003d3a2ca576a345e6ea5568ed194647eae8a5622a7128a2267d25a"
+      url "https://github.com/dl-alexandre/cli-template/releases/download/v1.1.6/cli-template_Darwin_x86_64.tar.gz"
+      sha256 "6ce8e8d77c64d1d4d89d92bb9bdce00dba1ba0d37f777ba13b40377fa3ad0293"
 
       define_method(:install) do
         bin.install "cli-template"
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/dl-alexandre/cli-template/releases/download/v1.1.4/cli-template_Darwin_arm64.tar.gz"
-      sha256 "1d30c89641d655b6ec69211cc17a411e360a0d13ff6c1533d6943b5a21ccfe5b"
+      url "https://github.com/dl-alexandre/cli-template/releases/download/v1.1.6/cli-template_Darwin_arm64.tar.gz"
+      sha256 "b85279c06db3e0dc25d6b60e26eee04d85bc8db2827398a7e924ff4121468d2d"
 
       define_method(:install) do
         bin.install "cli-template"
@@ -29,15 +29,15 @@ class CliTemplate < Formula
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/dl-alexandre/cli-template/releases/download/v1.1.4/cli-template_Linux_x86_64.tar.gz"
-      sha256 "d9f47157a9af4cb2f1bb0e01fb821e6c17f41c61ffb526459dfd6b1addd2b2c6"
+      url "https://github.com/dl-alexandre/cli-template/releases/download/v1.1.6/cli-template_Linux_x86_64.tar.gz"
+      sha256 "7ab844fa1445a8750bc2aafb466b4ecd0dc27ff0c53495f351c36b08cac60fbf"
       define_method(:install) do
         bin.install "cli-template"
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/dl-alexandre/cli-template/releases/download/v1.1.4/cli-template_Linux_arm64.tar.gz"
-      sha256 "ef49e850770abecfdeb31b4c9988f50186bee348b7b416f7514cf09730ecc325"
+      url "https://github.com/dl-alexandre/cli-template/releases/download/v1.1.6/cli-template_Linux_arm64.tar.gz"
+      sha256 "23cc750cdf4d9f0875b4b6c52f5c17c937fe76fd9858bb0ea692096a95e097d7"
       define_method(:install) do
         bin.install "cli-template"
       end
