@@ -5,21 +5,21 @@
 class Aca < Formula
   desc "Advanced Commerce API CLI"
   homepage "https://github.com/dl-alexandre/Advance-Commerce-CLI"
-  version "0.0.6"
+  version "0.0.7"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/dl-alexandre/Advance-Commerce-CLI/releases/download/v0.0.6/aca_0.0.6_darwin_x86_64.tar.gz"
-      sha256 "e7d98e9ddde1bbff2b11d61637640f3d55b90dc8cd4260443ab8c787efee10d6"
+      url "https://github.com/dl-alexandre/Advance-Commerce-CLI/releases/download/v0.0.7/aca_0.0.7_darwin_x86_64.tar.gz"
+      sha256 "7092ad707f1f5b08b41c0e84eb1ed984d670f790e2722c4bcec6d1d69d19e334"
 
       define_method(:install) do
         bin.install "aca"
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/dl-alexandre/Advance-Commerce-CLI/releases/download/v0.0.6/aca_0.0.6_darwin_arm64.tar.gz"
-      sha256 "665f21fade32522e85dfabe068b9072427dc343b726fb2629c05eacc02327413"
+      url "https://github.com/dl-alexandre/Advance-Commerce-CLI/releases/download/v0.0.7/aca_0.0.7_darwin_arm64.tar.gz"
+      sha256 "0ab617a2df7d1be03af02ad0ce972b4e06206357783452955eaf81e747d300c1"
 
       define_method(:install) do
         bin.install "aca"
@@ -29,15 +29,15 @@ class Aca < Formula
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/dl-alexandre/Advance-Commerce-CLI/releases/download/v0.0.6/aca_0.0.6_linux_x86_64.tar.gz"
-      sha256 "4d6cfaef6c103b694fe295e8bd068df622cf6f0c3b737ab9da99706f230929d4"
+      url "https://github.com/dl-alexandre/Advance-Commerce-CLI/releases/download/v0.0.7/aca_0.0.7_linux_x86_64.tar.gz"
+      sha256 "db9f50b1927b6bb1e8483768a31fb46d2a37e9ca0c1b906c76f5ea41f54e97c9"
       define_method(:install) do
         bin.install "aca"
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/dl-alexandre/Advance-Commerce-CLI/releases/download/v0.0.6/aca_0.0.6_linux_arm64.tar.gz"
-      sha256 "3692139400ece09d49046d2f32cfebbb708f22e521f0dbeb6b809a8eee690dd7"
+      url "https://github.com/dl-alexandre/Advance-Commerce-CLI/releases/download/v0.0.7/aca_0.0.7_linux_arm64.tar.gz"
+      sha256 "2036d4a258088c5bdf6b7768cbfccca5fc485564382cef6edf47948692c316ca"
       define_method(:install) do
         bin.install "aca"
       end
