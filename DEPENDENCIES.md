@@ -1,6 +1,6 @@
 # CLI-Tools Dependencies Audit
 
-Last refreshed: 2026-11-10.
+Last full refresh on 2026-11-10. Updated the `cli-tools` requirement on 2026-12-17.
 
 This document tracks Go dependencies used across the CLI-Tools monorepo. The curated sections capture human audit decisions for notable dependencies. The generated inventory captures the exact `require` surface in `cli-tools/go.mod` and `Tools/*/go.mod`.
 
@@ -127,7 +127,7 @@ This table is generated from exact non-`// indirect` `require` entries. `github.
 | `github.com/chromedp/cdproto` | v0.0.0-20260714215040-dc233986426f | Tools/X-CLI |
 | `github.com/chromedp/chromedp` | v0.16.0 | Tools/X-CLI |
 | `github.com/dl-alexandre/cimis-tsdb` | v1.0.0 | Tools/cimis-cli |
-| `github.com/dl-alexandre/cli-tools` | v0.0.1 | Tools/App-StoreKit-CLI, Tools/Google-Drive-CLI, Tools/Grokipedia-CLI, Tools/Local-UniFi-CLI, Tools/MyMarketNews-CLI, Tools/UPS-CLI, Tools/UniFi-Site-Manager-CLI, Tools/X-CLI, Tools/cimis-cli, Tools/cli-template |
+| `github.com/dl-alexandre/cli-tools` | v0.1.1 | Tools/Advance-Commerce-CLI, Tools/App-StoreKit-CLI, Tools/Apple-Business-Connect-CLI, Tools/Apple-Map-Server-CLI, Tools/Google-Drive-CLI, Tools/Google-Play-Developer-CLI, Tools/Grokipedia-CLI, Tools/Local-UniFi-CLI, Tools/MyMarketNews-CLI, Tools/UPS-CLI, Tools/UniFi-Site-Manager-CLI, Tools/X-CLI, Tools/cimis-cli, Tools/cli-template |
 | `github.com/go-resty/resty/v2` | v2.17.2 | Tools/Apple-Business-Connect-CLI, Tools/Grokipedia-CLI, Tools/Local-UniFi-CLI, Tools/UPS-CLI, Tools/UniFi-Site-Manager-CLI, Tools/cli-template |
 | `github.com/gocarina/gocsv` | v0.0.0-20261101205459-d0dd027dcbfa | Tools/Apple-Business-Connect-CLI |
 | `github.com/golang-jwt/jwt/v5` | v5.3.1 | Tools/Advance-Commerce-CLI, Tools/App-StoreKit-CLI |

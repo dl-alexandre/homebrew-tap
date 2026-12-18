@@ -186,10 +186,9 @@ jobs:
           cli-tools/go.sum
           Tools/*/go.sum
 
-    - name: Test shared command helpers and check generated copies
-      run: |
-        (cd cli-tools && go test ./...)
-        python3 scripts/sync-command.py --check
+    - name: Test shared command helpers
+      working-directory: cli-tools
+      run: go test ./...
 
     - name: Test CLI binaries and check documentation
       run: |

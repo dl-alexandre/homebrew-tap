@@ -80,16 +80,13 @@ separately. ACA uses `--config` to select its JSON configuration.
 
 ## Maintain the fleet
 
-Each tool is a standalone Go module and builds without a local workspace file.
-The [cli-tools v0.1.1 release](https://github.com/dl-alexandre/cli-tools/releases/tag/v0.1.1)
-includes the `command` package. The tools in this snapshot still depend on
-v0.1.0 and carry generated copies in `internal/fleetcmd`. The tap pins the
-shared library revision used to generate those copies. Update that pin and
-regenerate the copies together when changing the shared command code.
+All 13 CLIs and the template import `github.com/dl-alexandre/cli-tools/command`
+from [cli-tools v0.1.1](https://github.com/dl-alexandre/cli-tools/releases/tag/v0.1.1).
+Each builds independently using its own `go.mod` and `go.sum`. To change shared
+command behavior, publish a new library version, update the dependency in each
+tool and the template, and advance the tap's `cli-tools` submodule to that tag.
 
 ```sh
-python3 scripts/sync-command.py
-python3 scripts/sync-command.py --check
 (cd cli-tools && go test -race ./...)
 bin_dir=$(mktemp -d)
 python3 scripts/check-cli-behavior.py --bin-dir "$bin_dir"
@@ -98,8 +95,10 @@ python3 Skills/scripts/sync_cli_references.py --bin-dir "$bin_dir"
 python3 Skills/scripts/sync_cli_references.py --bin-dir "$bin_dir" --check
 ```
 
-The behavior check builds the release entry points and uses temporary homes
-without account credentials. The README checker inspects command paths and long
+The behavior check disables Go workspaces, verifies each release entry point
+depends on the versioned `command` package without a local replacement, and
+tests the binaries in temporary homes without account credentials.
+The README checker inspects command paths and long
 flags in simple shell examples. It skips complex shell fragments and does not
 verify payloads, file contents, or API responses. The skills check reads each
 binary's schema and compares generated documentation. Neither checker executes
