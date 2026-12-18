@@ -5,21 +5,21 @@
 class Gdrv < Formula
   desc "Fast, lightweight CLI for Google Drive"
   homepage "https://github.com/dl-alexandre/Google-Drive-CLI"
-  version "0.7.0"
+  version "0.7.1"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/dl-alexandre/Google-Drive-CLI/releases/download/v0.7.0/gdrv-darwin-amd64.tar.gz"
-      sha256 "a3ae60e0c0b2e502c61d4c9490ed47116664ad91f13d5c0c5d3589f47b5e183e"
+      url "https://github.com/dl-alexandre/Google-Drive-CLI/releases/download/v0.7.1/gdrv-darwin-amd64.tar.gz"
+      sha256 "69d8b907e0e7fa30584834abbf6fa1b1c46f16affb42e468d63b54e609a00550"
 
       define_method(:install) do
         bin.install "gdrv"
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/dl-alexandre/Google-Drive-CLI/releases/download/v0.7.0/gdrv-darwin-arm64.tar.gz"
-      sha256 "28d8a474656997d7e93a37c6261619e0f9ed92634d690ebb70422e39d77e4e62"
+      url "https://github.com/dl-alexandre/Google-Drive-CLI/releases/download/v0.7.1/gdrv-darwin-arm64.tar.gz"
+      sha256 "9e6274fc9d1cecc413ef45cda1798318d34851a7e27d542c56f31c7ea638f6df"
 
       define_method(:install) do
         bin.install "gdrv"
@@ -29,15 +29,15 @@ class Gdrv < Formula
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/dl-alexandre/Google-Drive-CLI/releases/download/v0.7.0/gdrv-linux-amd64.tar.gz"
-      sha256 "c436153bf1b2f7fb30f7e0aa71c370c9f8bc7c86943ce07f3034c00d01bc809e"
+      url "https://github.com/dl-alexandre/Google-Drive-CLI/releases/download/v0.7.1/gdrv-linux-amd64.tar.gz"
+      sha256 "a60628804eb884fe6235d91e0fd0489597c28b474e70ba13fd9d255b5d5b311b"
       define_method(:install) do
         bin.install "gdrv"
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/dl-alexandre/Google-Drive-CLI/releases/download/v0.7.0/gdrv-linux-arm64.tar.gz"
-      sha256 "163174c23b96037368c4ec2f4db14863027cf61abfecd28e63ead3d6077813f9"
+      url "https://github.com/dl-alexandre/Google-Drive-CLI/releases/download/v0.7.1/gdrv-linux-arm64.tar.gz"
+      sha256 "47352614b1640f9ce7d37646935e4a64c609fee3340d8ed2ab0f98fde15fd453"
       define_method(:install) do
         bin.install "gdrv"
       end
@@ -45,6 +45,6 @@ class Gdrv < Formula
   end
 
   test do
-    system "#{bin}/gdrv", "--help"
+    system "#{bin}/gdrv", "version"
   end
 end
