@@ -5,21 +5,21 @@
 class Ups < Formula
   desc "CLI for UPS APIs (Tracking, Rating, Shipping)"
   homepage "https://github.com/dl-alexandre/UPS-CLI"
-  version "0.0.8"
+  version "0.0.9"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/dl-alexandre/UPS-CLI/releases/download/v0.0.8/ups_Darwin_x86_64.tar.gz"
-      sha256 "4432365007fc98071335fd11a677d4795a4c09a4236cb8b50467400ee687eb9c"
+      url "https://github.com/dl-alexandre/UPS-CLI/releases/download/v0.0.9/ups_Darwin_x86_64.tar.gz"
+      sha256 "c1a966e330ae0ebcf6b6a0187b50e97fe4734b8513446339f7c7002aefb5a83f"
 
       define_method(:install) do
         bin.install "ups"
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/dl-alexandre/UPS-CLI/releases/download/v0.0.8/ups_Darwin_arm64.tar.gz"
-      sha256 "6e9081f7c423fbbb273f5b67dbb28173a6a2004d83a2962bcbf0fb6ed7339cf2"
+      url "https://github.com/dl-alexandre/UPS-CLI/releases/download/v0.0.9/ups_Darwin_arm64.tar.gz"
+      sha256 "9ed664862f51aefd7ef335de2477a8cce4f5a868e9a17569cd6c75dea8c04a25"
 
       define_method(:install) do
         bin.install "ups"
@@ -29,15 +29,15 @@ class Ups < Formula
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/dl-alexandre/UPS-CLI/releases/download/v0.0.8/ups_Linux_x86_64.tar.gz"
-      sha256 "a6394ec3e0757f8ba2f6b89970df169ac6526586297e5b8280079d5c567df6bc"
+      url "https://github.com/dl-alexandre/UPS-CLI/releases/download/v0.0.9/ups_Linux_x86_64.tar.gz"
+      sha256 "4f54bdaa698f0e20065a12565936ef7da317334496ef4738ba933f5cafb319a5"
       define_method(:install) do
         bin.install "ups"
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/dl-alexandre/UPS-CLI/releases/download/v0.0.8/ups_Linux_arm64.tar.gz"
-      sha256 "9c85ead0ec3ab4825d42c1dd270277666bf5dd7079c989fdd9ea46841714472d"
+      url "https://github.com/dl-alexandre/UPS-CLI/releases/download/v0.0.9/ups_Linux_arm64.tar.gz"
+      sha256 "97c430de4577b1907a688aafe1be132b8312a5393b0ead0a62e77ca802c3fea2"
       define_method(:install) do
         bin.install "ups"
       end
