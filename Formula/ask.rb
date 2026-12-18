@@ -5,21 +5,21 @@
 class Ask < Formula
   desc "CLI for the App Store Server API"
   homepage "https://github.com/dl-alexandre/App-StoreKit-CLI"
-  version "0.0.10"
+  version "0.0.11"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/dl-alexandre/App-StoreKit-CLI/releases/download/v0.0.10/ask-darwin-amd64.tar.gz"
-      sha256 "d1c6562ee20b8bd802be1ead40bfcddf5767e4ebcb05e11a45a6126163d93333"
+      url "https://github.com/dl-alexandre/App-StoreKit-CLI/releases/download/v0.0.11/ask-darwin-amd64.tar.gz"
+      sha256 "0b7501729f44ad1b8a08fb7e7958c39f69d4c76d1539431c5445a1b970bb68e8"
 
       define_method(:install) do
         bin.install "ask"
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/dl-alexandre/App-StoreKit-CLI/releases/download/v0.0.10/ask-darwin-arm64.tar.gz"
-      sha256 "6fe6541fec9920c8a41c0131c67e643823388f48495c5c55dcebd00d9dc04c11"
+      url "https://github.com/dl-alexandre/App-StoreKit-CLI/releases/download/v0.0.11/ask-darwin-arm64.tar.gz"
+      sha256 "5f5405763b124c3a3dca94a388d0718dfd5f83f32e1a729fa1e02d105a898b3c"
 
       define_method(:install) do
         bin.install "ask"
@@ -29,15 +29,15 @@ class Ask < Formula
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/dl-alexandre/App-StoreKit-CLI/releases/download/v0.0.10/ask-linux-amd64.tar.gz"
-      sha256 "1eff73c35efc7713c09ebe1917f8eeb9eafdbd73825274c8ef7003d964c35747"
+      url "https://github.com/dl-alexandre/App-StoreKit-CLI/releases/download/v0.0.11/ask-linux-amd64.tar.gz"
+      sha256 "e1187ece2eb6d50ea90f60be853d68bab2a3a9f89683fc315cbd5dd5967e385c"
       define_method(:install) do
         bin.install "ask"
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/dl-alexandre/App-StoreKit-CLI/releases/download/v0.0.10/ask-linux-arm64.tar.gz"
-      sha256 "e1b08d4fc193fb33cce82f8dbbfafe99342af318bfc59a2c34186075c478acd2"
+      url "https://github.com/dl-alexandre/App-StoreKit-CLI/releases/download/v0.0.11/ask-linux-arm64.tar.gz"
+      sha256 "d4b0aa59a3558ecb48d6039a236ba89faa808193fc131848228022cdf5f4fcb8"
       define_method(:install) do
         bin.install "ask"
       end
