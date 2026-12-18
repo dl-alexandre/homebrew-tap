@@ -5,21 +5,21 @@
 class Ams < Formula
   desc "Apple Map Server CLI"
   homepage "https://github.com/dl-alexandre/Apple-Map-Server-CLI"
-  version "0.0.13"
+  version "0.0.14"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/dl-alexandre/Apple-Map-Server-CLI/releases/download/v0.0.13/ams-darwin-amd64.tar.gz"
-      sha256 "49a11b42c67873f2deb718b7df63ee4cd5ae263dee372d9633af569dd142582b"
+      url "https://github.com/dl-alexandre/Apple-Map-Server-CLI/releases/download/v0.0.14/ams-darwin-amd64.tar.gz"
+      sha256 "b5da4f9c67eba9dc1b83832174db705baec74f59371f2d17e96e9e47b34b2412"
 
       define_method(:install) do
         bin.install "ams"
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/dl-alexandre/Apple-Map-Server-CLI/releases/download/v0.0.13/ams-darwin-arm64.tar.gz"
-      sha256 "7d838fb1c3c666502f20dcad5a2d73ff815c0183811a929179d5a39b0b0c0236"
+      url "https://github.com/dl-alexandre/Apple-Map-Server-CLI/releases/download/v0.0.14/ams-darwin-arm64.tar.gz"
+      sha256 "63d6e2e716b3e2ef4f59f1a0cae89fdb02021072a53bc66df25e4425dcfd0acc"
 
       define_method(:install) do
         bin.install "ams"
@@ -29,15 +29,15 @@ class Ams < Formula
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/dl-alexandre/Apple-Map-Server-CLI/releases/download/v0.0.13/ams-linux-amd64.tar.gz"
-      sha256 "d44f90e03ac4cc92ecb56233dd39f6215267855d43ac595abf780784f228a6e7"
+      url "https://github.com/dl-alexandre/Apple-Map-Server-CLI/releases/download/v0.0.14/ams-linux-amd64.tar.gz"
+      sha256 "b9247d186f893d530346f05646e4a5bf8c0106e5f21903b1e569138f4630e24f"
       define_method(:install) do
         bin.install "ams"
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/dl-alexandre/Apple-Map-Server-CLI/releases/download/v0.0.13/ams-linux-arm64.tar.gz"
-      sha256 "f24750d2821bbe6460343d77526e84ea488cce10b3a6ecf1b76a882f92eb18b3"
+      url "https://github.com/dl-alexandre/Apple-Map-Server-CLI/releases/download/v0.0.14/ams-linux-arm64.tar.gz"
+      sha256 "c7021e4f01e6d148ef9e6e8f2566f5722e9ff61d49e1a7685a21f894ab9877f1"
       define_method(:install) do
         bin.install "ams"
       end
