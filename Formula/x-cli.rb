@@ -5,21 +5,21 @@
 class XCli < Formula
   desc "Terminal-first CLI for X with AI-friendly outputs"
   homepage "https://github.com/dl-alexandre/X-CLI"
-  version "0.0.5"
+  version "0.0.6"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/dl-alexandre/X-CLI/releases/download/v0.0.5/x_Darwin_x86_64.tar.gz"
-      sha256 "e09ae69f29466678285719ff7954a63a966f81fc5999b97869f731cdfc35f947"
+      url "https://github.com/dl-alexandre/X-CLI/releases/download/v0.0.6/x_Darwin_x86_64.tar.gz"
+      sha256 "2b20adf17bc4d907c4a3565d6a4de531ba7a63026239beb2248973da963683bf"
 
       define_method(:install) do
         bin.install "x"
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/dl-alexandre/X-CLI/releases/download/v0.0.5/x_Darwin_arm64.tar.gz"
-      sha256 "776fac7ce925943de029cea0e7422057b97c7a92f0a802f75ea672304bcb748f"
+      url "https://github.com/dl-alexandre/X-CLI/releases/download/v0.0.6/x_Darwin_arm64.tar.gz"
+      sha256 "9759fe7a101d2d57b2111c157a45913bc698bb31cb844779c2ba8ff3a4e8f439"
 
       define_method(:install) do
         bin.install "x"
@@ -29,15 +29,15 @@ class XCli < Formula
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/dl-alexandre/X-CLI/releases/download/v0.0.5/x_Linux_x86_64.tar.gz"
-      sha256 "62db2e9ed7180c69162f9300ec04a5ff9a1338911e1a961b5fd5099b0dd966aa"
+      url "https://github.com/dl-alexandre/X-CLI/releases/download/v0.0.6/x_Linux_x86_64.tar.gz"
+      sha256 "9773113ba78b2630bf07dc6f557d0d0a66dd0ad114ae29d37279e52c66a6dde4"
       define_method(:install) do
         bin.install "x"
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/dl-alexandre/X-CLI/releases/download/v0.0.5/x_Linux_arm64.tar.gz"
-      sha256 "0e990d06a4eadd5994a09729468d2ff3c296120a15d75e83272863e17c5cee21"
+      url "https://github.com/dl-alexandre/X-CLI/releases/download/v0.0.6/x_Linux_arm64.tar.gz"
+      sha256 "2d19416c2f562125d8704b3ba1961f8df45b03d5d44a8f8b8e8261302cd95bee"
       define_method(:install) do
         bin.install "x"
       end
