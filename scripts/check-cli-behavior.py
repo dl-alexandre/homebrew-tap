@@ -24,6 +24,20 @@ def tools():
         yield name, folder, target
 
 
+def build(folder, target, exe):
+    env = {**os.environ, "GOWORK": "off"}
+    package = "github.com/dl-alexandre/cli-tools/command"
+    query = ('{{if eq .ImportPath "' + package + '"}}'
+             '{{if and .Module (not .Module.Replace)}}{{.Module.Version}}{{end}}{{end}}')
+    version = subprocess.check_output(
+        ["go", "list", "-mod=readonly", "-deps", "-f", query, target],
+        env=env, cwd=folder, text=True).strip()
+    if not version:
+        raise ValueError(f"{target} must use a published version of {package} without a replace directive")
+    subprocess.run(["go", "build", "-p", "2", "-mod=readonly", "-o", exe, target],
+                   env=env, cwd=folder, check=True)
+
+
 def check(exe, home):
     name = exe.name
     env = {"HOME": str(home), "PATH": os.defpath, "XDG_CONFIG_HOME": str(home / "config"),
@@ -109,7 +123,7 @@ def main():
                 continue
             exe = out / name
             try:
-                subprocess.run(["go", "build", "-p", "2", "-mod=readonly", "-o", exe, target], cwd=folder, check=True)
+                build(folder, target, exe)
                 with tempfile.TemporaryDirectory() as home:
                     count = check(exe, Path(home))
                 print(f"PASS {name}: {count} commands", flush=True)
