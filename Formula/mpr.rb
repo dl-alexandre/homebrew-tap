@@ -5,21 +5,21 @@
 class Mpr < Formula
   desc "CLI for USDA AMS MyMarketNews Datamart API"
   homepage "https://github.com/dl-alexandre/MyMarketNews-CLI"
-  version "0.0.9"
+  version "0.0.10"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/dl-alexandre/MyMarketNews-CLI/releases/download/v0.0.9/mpr-darwin-amd64.tar.gz"
-      sha256 "7a6f4eadf00b4784ac62f8ae3451e2093e7d3ecaac06b93a2115ad2c43ec4712"
+      url "https://github.com/dl-alexandre/MyMarketNews-CLI/releases/download/v0.0.10/mpr-darwin-amd64.tar.gz"
+      sha256 "0b02160d3cf1c4688a656f09ad87e23ca273bf73e1bef93d12f6f4922b61ce2a"
 
       define_method(:install) do
         bin.install "mpr"
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/dl-alexandre/MyMarketNews-CLI/releases/download/v0.0.9/mpr-darwin-arm64.tar.gz"
-      sha256 "d07f9db6eff4dc73c644ef573a66d17cf3aab2ee46c55ac265afab06642da0f0"
+      url "https://github.com/dl-alexandre/MyMarketNews-CLI/releases/download/v0.0.10/mpr-darwin-arm64.tar.gz"
+      sha256 "06f9b6ef5d25ba7dd2169ab9c765649524b413b1c6119167e3de1cc1d0b50e77"
 
       define_method(:install) do
         bin.install "mpr"
@@ -29,15 +29,15 @@ class Mpr < Formula
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/dl-alexandre/MyMarketNews-CLI/releases/download/v0.0.9/mpr-linux-amd64.tar.gz"
-      sha256 "90d70820cb53973f96bc791acc8f41db60c7b2b75ba347cdaa62fc6c19336020"
+      url "https://github.com/dl-alexandre/MyMarketNews-CLI/releases/download/v0.0.10/mpr-linux-amd64.tar.gz"
+      sha256 "52e4bc264866c0998fdfbe61c34adf87b40a8247942608fc997da6d1dd4b278d"
       define_method(:install) do
         bin.install "mpr"
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/dl-alexandre/MyMarketNews-CLI/releases/download/v0.0.9/mpr-linux-arm64.tar.gz"
-      sha256 "5bc8f8ec6dfe4f2a819d4c354c7f05a5c19ed31140e6b9ebdd6e0f0db58df236"
+      url "https://github.com/dl-alexandre/MyMarketNews-CLI/releases/download/v0.0.10/mpr-linux-arm64.tar.gz"
+      sha256 "3eca36d33eb5912f5d6df1af3df91dbd98c3ed7a6c191ed2f8e4228391d021bf"
       define_method(:install) do
         bin.install "mpr"
       end
