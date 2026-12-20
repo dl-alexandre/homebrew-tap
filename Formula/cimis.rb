@@ -5,7 +5,6 @@
 class Cimis < Formula
   desc "CLI for California Irrigation Management Information System (CIMIS) weather data"
   homepage "https://github.com/dl-alexandre/cimis-cli"
-  version "0.2.0"
   license "MIT"
 
   on_macos do
