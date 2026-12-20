@@ -65,6 +65,8 @@ for formula_path in sorted((root / "Formula").glob("*.rb")):
     content = formula_path.read_text()
     homepage = re.search(r'^\s*homepage\s+["\']([^"\']+)["\']', content, re.M)
     version = re.search(r'^\s*version\s+["\']([^"\']+)["\']', content, re.M)
+    if not version:
+        version = re.search(r'^\s*url\s+["\']https://github\.com/[^"\']+/releases/download/v?(\d+\.\d+\.\d+)/', content, re.M)
     if homepage and version:
         formulas.setdefault(canonical_repo(homepage.group(1)), []).append(
             (formula_path.name, version.group(1))

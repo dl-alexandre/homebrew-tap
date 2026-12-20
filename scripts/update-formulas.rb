@@ -19,9 +19,12 @@ Dir.glob("#{formula_dir}/*.rb").sort.each do |formula_file|
     next
   end
 
+  # Homebrew infers the version from tagged release URLs for binary formulas.
+  old_tag = formula_content[%r{/releases/download/([^/]+)/}, 1]
   current_version = formula_content[/version "([^"]+)"/, 1]
+  current_version ||= old_tag if old_tag&.match?(/\Av?\d+\.\d+\.\d+\z/)
   unless current_version
-    puts "Skipping #{formula}: no version line (source-build formula)"
+    puts "Skipping #{formula}: no version or versioned release URL"
     next
   end
 
@@ -43,7 +46,6 @@ Dir.glob("#{formula_dir}/*.rb").sort.each do |formula_file|
     new_content = formula_content.gsub(/version "[^"]+"/, %(version "#{new_version}"))
 
     # Replace release tag in download URLs
-    old_tag = formula_content[%r{/releases/download/([^/]+)/}, 1]
     if old_tag
       new_content = new_content.gsub(
         %r{/releases/download/#{Regexp.escape(old_tag)}/},

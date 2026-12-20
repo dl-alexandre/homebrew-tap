@@ -142,6 +142,8 @@ print(json.dumps({"workflow_runs": data} if is_runs_api else data))
         formula = self.root / "Formula" / "tool.rb"
         for path in (self.root / ".gitmodules", formula):
             path.write_text(path.read_text().replace("dl-alexandre/tool", "dl-alexandre/agweather-cli"))
+        formula.write_text(formula.read_text().replace(
+            'version "1.2.3"', 'url "https://github.com/dl-alexandre/agweather-cli/releases/download/v1.2.3/agweather-linux-arm64.tar.gz"'))
         result = self.run_check("check-scoop-parity.sh", {})
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertIn("Homebrew only", result.stdout)
@@ -174,7 +176,7 @@ if [[ "$PWD" == */bad && "$1" == "get" ]]; then exit 42; fi
             "bad get -u -t ./...", "good get -u -t ./...",
             "good mod tidy", "good test ./..."])
 
-    def run_formula_update(self, release_behaviour):
+    def run_formula_update(self, release_behaviour, version_source='version "1.0.0"'):
         stub = self.root / "rubylib"
         stub.mkdir()
         (stub / "octokit.rb").write_text(
@@ -184,7 +186,7 @@ if [[ "$PWD" == */bad && "$1" == "get" ]]; then exit 42; fi
         formulas.mkdir()
         (formulas / "tool.rb").write_text(
             'class Tool < Formula\n  homepage "https://github.com/dl-alexandre/tool"\n'
-            '  version "1.0.0"\nend\n')
+            f'  {version_source}\nend\n')
         output = self.root / "github-output"
         env = dict(os.environ, FORMULA_DIR=str(formulas), GITHUB_OUTPUT=str(output),
                    GITHUB_TOKEN="test")
@@ -204,6 +206,14 @@ if [[ "$PWD" == */bad && "$1" == "get" ]]; then exit 42; fi
             '      Struct.new(:tag_name).new("v1.0.0")')
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertIn("All formulas are up to date", result.stdout)
+        self.assertIn("pr_created=false", output)
+
+    def test_formula_uses_version_from_release_url(self):
+        result, output = self.run_formula_update(
+            '      Struct.new(:tag_name).new("v1.0.0")',
+            'url "https://github.com/dl-alexandre/tool/releases/download/v1.0.0/tool-linux-arm64.tar.gz"')
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("tool is up to date (1.0.0)", result.stdout)
         self.assertIn("pr_created=false", output)
 
     @staticmethod

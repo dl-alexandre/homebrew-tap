@@ -1,7 +1,6 @@
 class Agweather < Formula
   desc "Compare agricultural weather and estimate irrigation needs"
   homepage "https://github.com/dl-alexandre/agweather-cli"
-  version "0.1.0"
   license "MIT"
 
   on_macos do
