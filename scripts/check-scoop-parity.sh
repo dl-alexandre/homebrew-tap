@@ -95,6 +95,9 @@ for path, repo in tools:
         print(f"❌ {path}: expected one formula for {repo}, found {len(matching_formulas)}")
         errors += 1
         continue
+    if repo == "dl-alexandre/agweather-cli" and not matching_manifests:
+        print(f"ℹ️  {path}: Homebrew only (no Windows release)")
+        continue
     if len(matching_manifests) != 1:
         print(f"❌ {path}: expected one Scoop manifest for {repo}, found {len(matching_manifests)}")
         errors += 1

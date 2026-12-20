@@ -1,6 +1,6 @@
 # CLI Tools Fleet
 
-Meta-repository for the dl-alexandre CLI tool fleet: Homebrew tap, Scoop bucket, shared library, skills, and 13 Go CLI tools plus the Go template as git submodules.
+Meta-repository for the dl-alexandre CLI tool fleet: Homebrew tap, Scoop bucket, shared libraries, skills, and 14 Go CLI tools plus the Go template as git submodules.
 
 ## Structure
 
@@ -8,9 +8,10 @@ Meta-repository for the dl-alexandre CLI tool fleet: Homebrew tap, Scoop bucket,
 |------|---------|
 | `Formula/` | Homebrew tap formulas (single source of truth for `brew tap dl-alexandre/tap`) |
 | `scoop-bucket/` | Scoop bucket submodule |
-| `cli-tools/` | Shared Go library submodule |
+| `cli-tools/` | Shared Go CLI helpers |
+| [`agweather-go/`](https://github.com/dl-alexandre/agweather-go) | Go library for CIMIS, CDEC and NOAA weather data |
 | `Skills/` | Agent skills submodule |
-| `Tools/*` | Individual CLI tool repositories (13 tools + `cli-template`) |
+| `Tools/*` | Individual CLI tool repositories (14 tools + `cli-template`) |
 | `scripts/` | Fleet maintenance, health checks, and formula automation |
 
 ## CLI Tools
@@ -19,6 +20,7 @@ Meta-repository for the dl-alexandre CLI tool fleet: Homebrew tap, Scoop bucket,
 |---------|------|-------------|
 | [`abc`](https://github.com/dl-alexandre/Apple-Business-Connect-CLI) | Apple-Business-Connect-CLI | Apple Business Connect CLI |
 | [`aca`](https://github.com/dl-alexandre/Advance-Commerce-CLI) | Advance-Commerce-CLI | Advanced Commerce API CLI |
+| [`agweather`](https://github.com/dl-alexandre/agweather-cli) | agweather-cli | Compare rainfall, check reference ET and estimate irrigation needs |
 | [`ams`](https://github.com/dl-alexandre/Apple-Map-Server-CLI) | Apple-Map-Server-CLI | Apple Map Server CLI |
 | [`ask`](https://github.com/dl-alexandre/App-StoreKit-CLI) | App-StoreKit-CLI | App StoreKit CLI |
 | [`cimis`](https://github.com/dl-alexandre/cimis-cli) | cimis-cli | California Irrigation Management CLI |
@@ -37,6 +39,14 @@ Meta-repository for the dl-alexandre CLI tool fleet: Homebrew tap, Scoop bucket,
 ```bash
 brew tap dl-alexandre/tap
 brew install <formula>
+```
+
+Install and try Agweather on macOS or Linux with Homebrew.
+
+```bash
+brew install dl-alexandre/tap/agweather
+agweather stations list
+agweather rainfall --location smith-river --days 7
 ```
 
 See each tool's repository for usage documentation.
@@ -62,6 +72,7 @@ ups --dry-run ship --from 90210 --to 10001 --weight 5 --create
 | [Maps](Tools/Apple-Map-Server-CLI/README.md) | Geocode CSV batches with ordered results and per-query errors |
 | [Drive](Tools/Google-Drive-CLI/docs/API-GUIDE.md) | Resume transfers, sync incrementally, and report duplicate files |
 | [Play](Tools/Google-Play-Developer-CLI/README.md) | Compare releases, check readiness and monitor rollouts |
+| [Agweather](https://github.com/dl-alexandre/agweather-cli#readme) | Compare station rainfall from CIMIS, CDEC and NOAA by location |
 | [CIMIS](Tools/cimis-cli/README.md) and [MPR](Tools/MyMarketNews-CLI/README.md) | Export weather data, summarize irrigation, check prices and compare periods |
 | [Local UniFi](Tools/Local-UniFi-CLI/README.md) and [Site Manager](Tools/UniFi-Site-Manager-CLI/README.md) | Capture and compare configuration snapshots and report site health |
 | [UPS](Tools/UPS-CLI/README.md) | Track batches, find exceptions and compare rates |
@@ -77,7 +88,7 @@ The `update-formulas` workflow auto-discovers every `Formula/*.rb` file, reads t
 - `scripts/refresh-dependencies.sh` — normalize Go workflow setup, refresh package and test dependencies, tidy, and test; report any failed step
 - `scripts/check-submodule-pointers.sh` — compare submodule gitlinks with `.gitmodules` branches (`--update` to fast-forward)
 - `scripts/check-formula-coverage.sh` — verify every `Tools/*` submodule has a matching formula
-- `scripts/check-scoop-parity.sh` — verify every Scoop-supported tool has a manifest whose version matches its Homebrew formula (`cli-template` is intentionally omitted)
+- `scripts/check-scoop-parity.sh` — verify every Scoop-supported tool has a manifest whose version matches its Homebrew formula (`cli-template` and the Homebrew-only `agweather` release are omitted)
 - `scripts/check-template-drift.sh` — verify every tool matches the `cli-template` baseline (README, LICENSE, Makefile, CI + release workflows, GoReleaser config, golangci-lint v2 config) and flags `go.mod` Go version outliers
 - `scripts/check-ci-health.sh` / `scripts/check-releases.sh` — fleet-wide CI and release audits
 - `python3 scripts/tests/test_health_checks.py` — regression checks for health reports, including API failures and tap workflows

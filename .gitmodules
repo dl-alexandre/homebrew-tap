@@ -66,3 +66,11 @@
 	path = Tools/cli-template
 	url = https://github.com/dl-alexandre/cli-template.git
 	branch = master
+[submodule "agweather-go"]
+	path = agweather-go
+	url = https://github.com/dl-alexandre/agweather-go.git
+	branch = master
+[submodule "Tools/agweather-cli"]
+	path = Tools/agweather-cli
+	url = https://github.com/dl-alexandre/agweather-cli.git
+	branch = master

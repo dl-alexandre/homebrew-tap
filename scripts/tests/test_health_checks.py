@@ -137,6 +137,19 @@ print(json.dumps({"workflow_runs": data} if is_runs_api else data))
         self.assertEqual(result.returncode, 1)
         self.assertIn("expected one Scoop manifest", result.stdout)
 
+    def test_homebrew_only_agweather_still_requires_a_formula(self):
+        self.setup_scoop_parity_fixture(add_manifest=False)
+        formula = self.root / "Formula" / "tool.rb"
+        for path in (self.root / ".gitmodules", formula):
+            path.write_text(path.read_text().replace("dl-alexandre/tool", "dl-alexandre/agweather-cli"))
+        result = self.run_check("check-scoop-parity.sh", {})
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("Homebrew only", result.stdout)
+        formula.unlink()
+        result = self.run_check("check-scoop-parity.sh", {})
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("expected one formula", result.stdout)
+
     def test_dependency_failure_stops_that_module_and_checks_the_next(self):
         normalizer = self.root / "scripts" / "normalize-go-workflows.sh"
         normalizer.write_text("#!/usr/bin/env bash\nexit 0\n")

@@ -190,6 +190,10 @@ jobs:
       working-directory: cli-tools
       run: go test ./...
 
+    - name: Test agricultural weather CLI and shared providers
+      working-directory: Tools/agweather-cli
+      run: make test
+
     - name: Test CLI binaries and check documentation
       run: |
         python3 scripts/check-cli-behavior.py --bin-dir "$RUNNER_TEMP/fleet-bin"
