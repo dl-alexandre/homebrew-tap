@@ -5,21 +5,21 @@
 class Cimis < Formula
   desc "CLI for California Irrigation Management Information System (CIMIS) weather data"
   homepage "https://github.com/dl-alexandre/cimis-cli"
-  version "0.1.1"
+  version "0.2.0"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/dl-alexandre/cimis-cli/releases/download/v0.1.1/cimis-darwin-amd64.tar.gz"
-      sha256 "cbcaff3823d24f4d47f30575f0482fbfb48af4d6a22d299e0e67f97f6ec6e33d"
+      url "https://github.com/dl-alexandre/cimis-cli/releases/download/v0.2.0/cimis-darwin-amd64.tar.gz"
+      sha256 "2dc44896a8befc6bb7398e0249784bffd96f4e5333448eb0899892e62661ae33"
 
       define_method(:install) do
         bin.install "cimis"
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/dl-alexandre/cimis-cli/releases/download/v0.1.1/cimis-darwin-arm64.tar.gz"
-      sha256 "11e9f7639eb9f9f2a5b30cceea7a85dc5b1994f33364f84ee6689e153d75dc17"
+      url "https://github.com/dl-alexandre/cimis-cli/releases/download/v0.2.0/cimis-darwin-arm64.tar.gz"
+      sha256 "b1b07f057433496a4553944acb70b4a37c1875cd57a3947b0e7ba39c46506bad"
 
       define_method(:install) do
         bin.install "cimis"
@@ -29,15 +29,15 @@ class Cimis < Formula
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/dl-alexandre/cimis-cli/releases/download/v0.1.1/cimis-linux-amd64.tar.gz"
-      sha256 "d16144c34adab0f07608995c3596163928e5442dce4c4a5ad94115583922ce43"
+      url "https://github.com/dl-alexandre/cimis-cli/releases/download/v0.2.0/cimis-linux-amd64.tar.gz"
+      sha256 "8120a6767f78ecb5bd027ff7328527f49d7cff7cdad282b05322db8f7edcd85a"
       define_method(:install) do
         bin.install "cimis"
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/dl-alexandre/cimis-cli/releases/download/v0.1.1/cimis-linux-arm64.tar.gz"
-      sha256 "6508a67f75cb38a696c7f3f44bc9423c73c1dbaaecd4552b450432e1acea4ef7"
+      url "https://github.com/dl-alexandre/cimis-cli/releases/download/v0.2.0/cimis-linux-arm64.tar.gz"
+      sha256 "6203c9cb1e08b1dd089a51e58fc14f1392ce55e59adc60b4439bb531bec9ff1d"
       define_method(:install) do
         bin.install "cimis"
       end
@@ -46,5 +46,7 @@ class Cimis < Formula
 
   test do
     system "#{bin}/cimis", "version"
+    system "#{bin}/cimis", "init", "--data-dir", testpath/"data"
+    assert_path_exists testpath/"data/metadata.sqlite3"
   end
 end
