@@ -5,25 +5,25 @@ class Agweather < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/dl-alexandre/agweather-cli/releases/download/v0.1.0/agweather-darwin-arm64.tar.gz"
-      sha256 "306bf6a2c40f896a3afd9b0f723d4e5183a167a83791cf92ccfcf02bbe634cef"
+      url "https://github.com/dl-alexandre/agweather-cli/releases/download/v0.2.0/agweather-darwin-arm64.tar.gz"
+      sha256 "f6576b3f0e4bb2cd7cc04e6ebca5c361e47ae9e1d6456edc8cf2debbdca90780"
     end
 
     on_intel do
-      url "https://github.com/dl-alexandre/agweather-cli/releases/download/v0.1.0/agweather-darwin-amd64.tar.gz"
-      sha256 "b1afa1ae5baef651e120fd127359e38a3349ac03ac3028111de5eebcfe6d9e5f"
+      url "https://github.com/dl-alexandre/agweather-cli/releases/download/v0.2.0/agweather-darwin-amd64.tar.gz"
+      sha256 "c143fdec48bdc2d02bde58daa1140973b1e199b03a5274c1ffa979d566fc56a4"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/dl-alexandre/agweather-cli/releases/download/v0.1.0/agweather-linux-arm64.tar.gz"
-      sha256 "369296c1246ab7319f6d6cfab0d3ee590deef6b87f98c913c29994f89d4488fa"
+      url "https://github.com/dl-alexandre/agweather-cli/releases/download/v0.2.0/agweather-linux-arm64.tar.gz"
+      sha256 "da33f12a220268cd20284ce054d02c34b3e8117f9422492d50f62b28d0555b23"
     end
 
     on_intel do
-      url "https://github.com/dl-alexandre/agweather-cli/releases/download/v0.1.0/agweather-linux-amd64.tar.gz"
-      sha256 "b7b88674f7a20faac6b5f48b54756923067334efe929ce89b177e2f6d6e594a7"
+      url "https://github.com/dl-alexandre/agweather-cli/releases/download/v0.2.0/agweather-linux-amd64.tar.gz"
+      sha256 "3d56f2762f35ae6e8c00efa1d9683766c5414439fcf08f787720d8831218f414"
     end
   end
 
