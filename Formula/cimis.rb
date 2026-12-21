@@ -5,20 +5,21 @@
 class Cimis < Formula
   desc "CLI for California Irrigation Management Information System (CIMIS) weather data"
   homepage "https://github.com/dl-alexandre/cimis-cli"
+  version "0.3.0"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/dl-alexandre/cimis-cli/releases/download/v0.2.0/cimis-darwin-amd64.tar.gz"
-      sha256 "2dc44896a8befc6bb7398e0249784bffd96f4e5333448eb0899892e62661ae33"
+      url "https://github.com/dl-alexandre/cimis-cli/releases/download/v0.3.0/cimis-darwin-amd64.tar.gz"
+      sha256 "62d28a5d5b8f78f6e6d92a19f486fbce65d9eb85e85ee9def98fd10ee20e200e"
 
       define_method(:install) do
         bin.install "cimis"
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/dl-alexandre/cimis-cli/releases/download/v0.2.0/cimis-darwin-arm64.tar.gz"
-      sha256 "b1b07f057433496a4553944acb70b4a37c1875cd57a3947b0e7ba39c46506bad"
+      url "https://github.com/dl-alexandre/cimis-cli/releases/download/v0.3.0/cimis-darwin-arm64.tar.gz"
+      sha256 "ae08f464eb777ad2c755247b300ddbb1c5643edcb9a2721d11e2e34b90b22a62"
 
       define_method(:install) do
         bin.install "cimis"
@@ -28,15 +29,15 @@ class Cimis < Formula
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/dl-alexandre/cimis-cli/releases/download/v0.2.0/cimis-linux-amd64.tar.gz"
-      sha256 "8120a6767f78ecb5bd027ff7328527f49d7cff7cdad282b05322db8f7edcd85a"
+      url "https://github.com/dl-alexandre/cimis-cli/releases/download/v0.3.0/cimis-linux-amd64.tar.gz"
+      sha256 "d1f205cb7d4c854476999cb4a6b311632c17c4630442ef3b8511f30e95ad9966"
       define_method(:install) do
         bin.install "cimis"
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/dl-alexandre/cimis-cli/releases/download/v0.2.0/cimis-linux-arm64.tar.gz"
-      sha256 "6203c9cb1e08b1dd089a51e58fc14f1392ce55e59adc60b4439bb531bec9ff1d"
+      url "https://github.com/dl-alexandre/cimis-cli/releases/download/v0.3.0/cimis-linux-arm64.tar.gz"
+      sha256 "f83812b909c728363cd9af21c19e4b5484a878ca99bc8f62b31dca01e7d6ad25"
       define_method(:install) do
         bin.install "cimis"
       end
